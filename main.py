@@ -21,3 +21,13 @@ cursor.execute(
         intrsuctor TEXT
     ) '''
 )
+
+cursor.execute(
+    '''CREATE TABLE IF NOT EXISTS student_courses(
+        id INTEGER PRIMARE KEY AUTOINCREMENT,
+        student_id INTEGER,
+        course_id INTEGER,
+        FOREIGN KEY (student_id) REFERENCES students (id),
+        FOREIGN KEY (course_id) REFERENCES courses (course_id)
+    ) '''
+)
